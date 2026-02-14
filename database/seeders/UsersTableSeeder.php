@@ -28,6 +28,13 @@ class UsersTableSeeder extends Seeder
                 'role'=>'user',
                 'status'=>'active'
             ),
+            array(
+                'name'=>'David Mbuluku',
+                'email'=>'mbuluku2864@gmail.com',
+                'password'=>Hash::make('Mbuluku@0022'),
+                'role'=>'admin',
+                'status'=>'active'
+            ),
         );
 
         DB::table('users')->insert($data);
