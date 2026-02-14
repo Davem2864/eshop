@@ -2,18 +2,18 @@ FROM php:8.2-cli
 
 WORKDIR /var/www
 
-# Installer les dépendances système nécessaires
+# Installer dépendances système nécessaires
 RUN apt-get update && apt-get install -y \
-    git unzip libpq-dev zip libzip-dev libonig-dev libxml2-dev \
-    && docker-php-ext-install pdo pdo_mysql pdo_pgsql mbstring xml zip
+    git unzip libpq-dev libzip-dev libonig-dev libxml2-dev \
+    && docker-php-ext-install pdo pdo_mysql pdo_pgsql mbstring zip xml opcache
 
-# Copier le code
+# Copier tout le code
 COPY . .
 
 # Installer Composer
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
-# Installer les dépendances PHP
+# Installer dépendances PHP
 RUN composer install --no-dev --optimize-autoloader
 
 EXPOSE 10000
