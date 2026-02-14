@@ -24,5 +24,8 @@ RUN composer install --no-dev --optimize-autoloader --ignore-platform-reqs
 # Exposer le port de l'application
 EXPOSE 10000
 
+# Rendre start.sh exécutable dans le container
+RUN chmod +x start.sh
+
 # CMD sera remplacé par le script start.sh
 CMD ["./start.sh"]
