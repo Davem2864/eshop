@@ -15,15 +15,14 @@ RUN apt-get update && apt-get install -y \
 # Copier tout le code de l'application
 COPY . .
 
-# Installer Composer (depuis l'image officielle)
+# Installer Composer
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
 # Installer les dépendances PHP Laravel
-# --no-dev pour production, --optimize-autoloader pour performance
 RUN composer install --no-dev --optimize-autoloader --ignore-platform-reqs
 
 # Exposer le port de l'application
 EXPOSE 10000
 
-# Commande pour lancer le serveur Laravel
-CMD ["php", "artisan", "serve", "--host=0.0.0.0", "--port=10000"]
+# CMD sera remplacé par le script start.sh
+CMD ["./start.sh"]
