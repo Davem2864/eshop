@@ -10,7 +10,7 @@ php artisan view:clear
 php artisan migrate --force
 
 # Si tu veux ajouter des seeds :
-# php artisan db:seed --force
+php artisan db:seed --force
 
 # Lancer le serveur Laravel
 php artisan serve --host=0.0.0.0 --port=10000
