@@ -17,15 +17,16 @@ class AdminController extends Controller
 {
     public function index()
     {
-        $data = User::select(
-            DB::raw("COUNT(*) as count"),
-            DB::raw("DAYNAME(created_at) as day_name"),
-            DB::raw("DAY(created_at) as day")
-        )
-        ->where('created_at', '>', Carbon::today()->subDay(6))
+        User::selectRaw("
+            COUNT(*) as count,
+            TO_CHAR(created_at, 'Day') as day_name,
+            EXTRACT(DAY FROM created_at) as day
+        ")
+        ->where('created_at', '>', now()->subDays(7))
         ->groupBy('day_name', 'day')
         ->orderBy('day')
         ->get();
+
 
         $array[] = ['Name', 'Number'];
         foreach ($data as $key => $value) {
