@@ -42,7 +42,7 @@
             "App\\": "app/"
         },
         "files":[
-            "app/Http/Helpers.php"
+            "app/Http/Helper.php"
         ]
     },
     "scripts": {

@@ -1,3 +1,4 @@
+use Illuminate\Support\Facades\DB;
 
 	<!-- Start Footer Area -->
 	<footer class="footer">
