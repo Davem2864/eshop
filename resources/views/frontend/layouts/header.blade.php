@@ -1,7 +1,8 @@
+@php
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Request;
-Illuminate\Support\Facades\Request\Illuminate\Support\Facades\Request
+@endphp
 <header class="header shop">
     <!-- Topbar -->
     <div class="topbar">
